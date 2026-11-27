@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --brand-navy: #061844;
+  --brand-electric: #0057ff;
+  --brand-cyan: #06b6d4;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes profile-tab-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes profile-tab-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-tab-from-left {
+  animation: profile-tab-enter-left 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-from-right {
+  animation: profile-tab-enter-right 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes workspace-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes workspace-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: workspace-view-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-panel-enter {
+  animation: workspace-panel-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes classroom-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes empty-badge-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.classroom-section-card {
+  animation: classroom-card-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: border-color 200ms ease, box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.classroom-section-card:hover {
+  box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .classroom-section-card:hover {
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 0, 0.45);
+}
+
+.classroom-stagger-1 {
+  animation-delay: 0ms;
+}
+.classroom-stagger-2 {
+  animation-delay: 35ms;
+}
+.classroom-stagger-3 {
+  animation-delay: 70ms;
+}
+.classroom-stagger-4 {
+  animation-delay: 105ms;
+}
+.classroom-stagger-5 {
+  animation-delay: 140ms;
+}
+.classroom-stagger-6 {
+  animation-delay: 175ms;
+}
+
+.classroom-empty-box {
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.classroom-empty-badge {
+  animation: empty-badge-enter 300ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-panel-enter,
+  .animate-tab-from-left,
+  .animate-tab-from-right,
+  .classroom-section-card,
+  .classroom-empty-badge {
+    animation: none !important;
+  }
+
+  .classroom-section-card,
+  .classroom-empty-box {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  @page {
+    size: A4;
+    margin: 15mm 18mm;
+  }
+}
